@@ -66,7 +66,7 @@ func main() {
 		// To use the statement in the transaction using the current connection, use Prepare.
 		// If `db` is not a transaction, this is a no-op so it's safe to use every time.
 		txStmt := stmt.Prepare(db)
-		contacts, err := txStmt.List(map[string]interface{}{"first_name": "joe"})
+		contacts, err := txStmt.List(map[string]any{"first_name": "joe"})
 		if err != nil {
 			return err
 		}
@@ -82,7 +82,7 @@ func main() {
 		}
 
 		// now let's use the outer stmt to get the contacts again
-		contacts, err = stmt.List(map[string]interface{}{"first_name": "joe"})
+		contacts, err = stmt.List(map[string]any{"first_name": "joe"})
 		if err != nil {
 			return err
 		}

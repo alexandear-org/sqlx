@@ -173,7 +173,7 @@ func (n *GenericNamedStmt[T]) AllContext(ctx context.Context, arg any) iter.Seq2
 
 // NamedQueryContext binds a named query and then runs Query on the result using the
 // provided Ext (sqlx.Tx, sqlx.Db).  It works with both structs and with
-// map[string]interface{} types.
+// map[string]any types.
 func NamedQueryContext(ctx context.Context, e ExtContext, query string, arg any) (*Rows, error) {
 	q, args, err := bindNamedMapper(BindType(e.DriverName()), query, arg, mapperFor(e))
 	if err != nil {

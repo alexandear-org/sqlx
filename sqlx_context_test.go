@@ -697,7 +697,7 @@ func TestNamedQueryContext(t *testing.T) {
 				placeperson.last_name,
 				placeperson.email
 			FROM place
-			LEFT JOIN placeperson ON false -- null left join 
+			LEFT JOIN placeperson ON false -- null left join
 			WHERE
 				place.id = :place.id`, benDoe)
 			require.NoError(t, err)
@@ -1120,7 +1120,7 @@ func TestUsageContext(t *testing.T) {
 		}
 
 		// ensure that if the named param happens right at the end it still works
-		// ensure that NamedQuery works with a map[string]interface{}
+		// ensure that NamedQuery works with a map[string]any
 		rows, err = db.NamedQueryContext(ctx, "SELECT * FROM person WHERE first_name=:first", map[string]any{"first": "Bin"})
 		if err != nil {
 			t.Fatal(err)

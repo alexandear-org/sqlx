@@ -216,12 +216,11 @@ func PrepareNamed[T any](p namedPreparer, query string) (*GenericNamedStmt[T], e
 	}, nil
 }
 
-// convertMapStringInterface attempts to convert v to map[string]interface{}.
-// Unlike v.(map[string]interface{}), this function works on named types that
-// are convertible to map[string]interface{} as well.
+// convertMapStringInterface attempts to convert v to map[string]any.
+// Unlike v.(map[string]any), this function works on named types that
+// are convertible to map[string]any as well.
 func convertMapStringInterface(v any) (map[string]any, bool) {
-	var m map[string]any
-	mtype := reflect.TypeOf(m)
+	mtype := reflect.TypeFor[map[string]any]()
 	t := reflect.TypeOf(v)
 	if !t.ConvertibleTo(mtype) {
 		return nil, false
@@ -244,7 +243,7 @@ func bindArgs(names []string, arg any, m *reflectx.Mapper) ([]any, error) {
 
 	// grab the indirected value of arg
 	var v reflect.Value
-	for v = reflect.ValueOf(arg); v.Kind() == reflect.Ptr; {
+	for v = reflect.ValueOf(arg); v.Kind() == reflect.Pointer; {
 		v = v.Elem()
 	}
 
@@ -513,7 +512,7 @@ func bindNamedMapper(bindType int, query string, arg any, m *reflectx.Mapper) (s
 
 // NamedQuery binds a named query and then runs Query on the result using the
 // provided Ext (sqlx.Tx, sqlx.Db).  It works with both structs and with
-// map[string]interface{} types.
+// map[string]any types.
 func NamedQuery(e Ext, query string, arg any) (*Rows, error) {
 	q, args, err := bindNamedMapper(BindType(e.DriverName()), query, arg, mapperFor(e))
 	if err != nil {

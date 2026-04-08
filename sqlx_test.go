@@ -1244,7 +1244,7 @@ func TestUsage(t *testing.T) {
 		}
 
 		// ensure that if the named param happens right at the end it still works
-		// ensure that NamedQuery works with a map[string]interface{}
+		// ensure that NamedQuery works with a map[string]any
 		rows, err = db.NamedQuery("SELECT * FROM person WHERE first_name=:first", map[string]any{"first": "Bin"})
 		if err != nil {
 			t.Fatal(err)
@@ -2089,7 +2089,7 @@ func BenchmarkRebind(b *testing.B) {
 }
 
 func TestIn130Regression(t *testing.T) {
-	t.Run("[]interface{}{}", func(t *testing.T) {
+	t.Run("[]any{}", func(t *testing.T) {
 		q, args, err := In("SELECT * FROM people WHERE name IN (?)", []any{[]string{"gopher"}}...)
 		if err != nil {
 			t.Fatal(err)

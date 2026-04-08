@@ -54,7 +54,7 @@ func (g *GzippedText) Scan(src any) error {
 // JSONText is a json.RawMessage, which is a []byte underneath.
 // Value() validates the json format in the source, and returns an error if
 // the json is not valid.  Scan does no validation.  JSONText additionally
-// implements `Unmarshal`, which unmarshals the json within to an interface{}
+// implements `Unmarshal`, which unmarshals the json within to an any
 type JSONText json.RawMessage
 
 var emptyJSON = JSONText("{}")

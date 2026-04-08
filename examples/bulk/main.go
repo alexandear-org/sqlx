@@ -55,7 +55,7 @@ func main() {
 		-- ie (?,?),(?,?)
 		VALUES (:first_name, :last_name, :email)
 `,
-			[]map[string]interface{}{
+			[]map[string]any{
 				{
 					"first_name": "Bob",
 					"last_name":  "Johnson",

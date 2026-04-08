@@ -21,7 +21,7 @@ const schema = `
 		email text
 	);
 	TRUNCATE TABLE person;
-	
+
 	CREATE TABLE IF NOT EXISTS place (
 		country text,
 		city text NULL,
@@ -88,14 +88,14 @@ func main() {
 			INSERT INTO person (first_name, last_name, email)
 			VALUES (:first, :last, :email)
 		`,
-			map[string]interface{}{
+			map[string]any{
 				"first": "Bin",
 				"last":  "Smuth",
 				"email": "bensmith@ex.co",
 			})
 
 		// Selects Mr. Smith from the database using a map of string parameters. This also works with structs.
-		rows, err := db.NamedQuery(`SELECT * FROM person WHERE first_name = :fn`, map[string]interface{}{"fn": "Bin"})
+		rows, err := db.NamedQuery(`SELECT * FROM person WHERE first_name = :fn`, map[string]any{"fn": "Bin"})
 		if err != nil {
 			return err
 		}
@@ -105,7 +105,7 @@ func main() {
 
 		// Using named parameters with functions like `Select` does not work. Use a Named
 		// function so sqlx will perform the placeholder conversion.
-		//   will cause an error: db.Select(&[]Person{}, `SELECT * FROM person WHERE first_name = :fn`, map[string]interface{}{"fn": "Bin"})
+		//   will cause an error: db.Select(&[]Person{}, `SELECT * FROM person WHERE first_name = :fn`, map[string]any{"fn": "Bin"})
 		// You can instead use the prepared statement to perform the same query. This is optional
 		// but can increase performance if caching the statement for future use, it will avoid
 		// the overhead of preparing the sql each time.
@@ -114,7 +114,7 @@ func main() {
 			return err
 		}
 		// this uses the generic method available on the NamedGenericStmt struct created through the PrepareNamed function
-		person, err := personQuery.One(map[string]interface{}{"first_name": "Bin"})
+		person, err := personQuery.One(map[string]any{"first_name": "Bin"})
 		if err != nil {
 			return err
 		}

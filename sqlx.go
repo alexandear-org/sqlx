@@ -750,7 +750,7 @@ func (r *Rows) MapScan(dest map[string]any) error {
 func (r *Rows) StructScan(dest any) error {
 	v := reflect.ValueOf(dest)
 
-	if v.Kind() != reflect.Ptr {
+	if v.Kind() != reflect.Pointer {
 		return errors.New("must pass a pointer, not a value, to StructScan destination")
 	}
 
@@ -953,7 +953,7 @@ func (r *Row) scanAny(dest any, structOnly bool) error {
 	defer r.rows.Close()
 
 	v := reflect.ValueOf(dest)
-	if v.Kind() != reflect.Ptr {
+	if v.Kind() != reflect.Pointer {
 		return errors.New("must pass a pointer, not a value, to StructScan destination")
 	}
 	if v.IsNil() {
@@ -1004,9 +1004,9 @@ func (r *Row) StructScan(dest any) error {
 	return r.scanAny(dest, true)
 }
 
-// SliceScan a row, returning a []interface{} with values similar to MapScan.
+// SliceScan a row, returning a []any with values similar to MapScan.
 // This function is primarily intended for use where the number of columns
-// is not known.  Because you can pass an []interface{} directly to Scan,
+// is not known.  Because you can pass an []any directly to Scan,
 // it's recommended that you do that as it will not have to allocate new
 // slices per row.
 func SliceScan(r ColScanner) ([]any, error) {
@@ -1034,7 +1034,7 @@ func SliceScan(r ColScanner) ([]any, error) {
 	return values, r.Err()
 }
 
-// MapScan scans a single Row into the dest map[string]interface{}.
+// MapScan scans a single Row into the dest map[string]any.
 // Use this to get results for SQL that might not be under your control
 // (for instance, if you're building an interface for an SQL server that
 // executes SQL from input).  Please do not use this as a primary interface!
@@ -1109,7 +1109,7 @@ func scanAll(rows rowsi, dest any, structOnly bool) error {
 	value := reflect.ValueOf(dest)
 
 	// json.Unmarshal returns errors for these
-	if value.Kind() != reflect.Ptr {
+	if value.Kind() != reflect.Pointer {
 		return errors.New("must pass a pointer, not a value, to StructScan destination")
 	}
 	if value.IsNil() {
@@ -1123,7 +1123,7 @@ func scanAll(rows rowsi, dest any, structOnly bool) error {
 	}
 	direct.SetLen(0)
 
-	isPtr := slice.Elem().Kind() == reflect.Ptr
+	isPtr := slice.Elem().Kind() == reflect.Pointer
 	base := reflectx.Deref(slice.Elem())
 	scannable := isScannable(base)
 
