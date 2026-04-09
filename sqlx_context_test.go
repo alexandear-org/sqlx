@@ -811,7 +811,7 @@ func TestNamedQueryContext(t *testing.T) {
 				assert.Equal(t, "ben", pp6.Owner.FirstName)
 				assert.Equal(t, "doe", pp6.Owner.LastName)
 				assert.Equal(t, "the-house", pp6.Place.Name.String)
-				assert.Equal(t, pp6.Place.ID, pp6.Place.ID)
+				assert.Equal(t, benDoe.Place.ID, pp6.Place.ID)
 				assert.NotNil(t, pp6.Owner.Details, "Expected `Details` to not be nil")
 				assert.Equal(t, details.Email, pp6.Owner.Details.Email)
 				assert.Equal(t, details.Notes, pp6.Owner.Details.Notes)
